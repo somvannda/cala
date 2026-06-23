@@ -1,0 +1,61 @@
+services:
+  # ─── PostgreSQL ──────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cala
+      POSTGRES_PASSWORD: cala_secret_2024
+      POSTGRES_DB: cala
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cala"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ─── OmniRoute (AI Gateway) ────────────────────────────────
+  omniroute:
+    image: diegosouzapw/omniroute:latest
+    restart: unless-stopped
+    ports:
+      - "20128:20128"
+    environment:
+      - INITIAL_PASSWORD=${OMNIROUTE_PASSWORD:-omniroute_admin}
+      - REQUIRE_API_KEY=true
+      - OMNIROUTE_CHATGPT_TLS_TIMEOUT_MS=300000
+      - OMNIROUTE_CHATGPT_TLS_GRACE_MS=30000
+      - OMNIROUTE_CGPT_WEB_IMAGE_TIMEOUT_MS=300000
+    volumes:
+      - omniroute-data:/app/data
+
+  # ─── CALA (API Gateway) ────────────────────────────────────
+  cala:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://cala:cala_secret_2024@postgres:5432/cala
+      - NEXTAUTH_URL=http://localhost:3000
+      - AUTH_TRUST_HOST=true
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET:-cala-nextauth-secret-change-me-in-production}
+      - OMNIROUTE_URL=http://omniroute:20128
+      - OMNIROUTE_API_KEY=${OMNIROUTE_API_KEY:-sk-0810c01ae9898444-c447f4-d04fb73e}
+      - NEXT_PUBLIC_APP_URL=http://localhost:3000
+      - NEXT_PUBLIC_APP_NAME=CALA
+      - CALA_SECRET=${CALA_SECRET:-cala-encryption-secret-change-me}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      omniroute:
+        condition: service_started
+
+volumes:
+  postgres-data:
+  omniroute-data:

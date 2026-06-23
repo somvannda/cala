@@ -1,65 +1,166 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Shield, Key, Zap, Globe, Lock, BarChart } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-background">
+      {/* Hero */}
+      <header className="border-b">
+        <div className="container mx-auto flex h-14 items-center justify-between px-4">
+          <div className="flex items-center gap-2 font-bold">
+            <Shield className="h-5 w-5" />
+            CALA
+          </div>
+          <div className="flex items-center gap-2">
+            <Link href="/login">
+              <Button variant="ghost" size="sm">
+                Sign In
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button size="sm">Get Started</Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        {/* Hero Section */}
+        <section className="container mx-auto px-4 py-24 text-center">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+            ChatGPT API-Like Access
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
+            Convert your ChatGPT Plus/Pro subscription into a production-ready
+            API. Use your existing subscription through a standard OpenAI-compatible
+            endpoint.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <Link href="/register">
+              <Button size="lg">Start Free — 100 Credits</Button>
+            </Link>
+            <Link href="/login">
+              <Button size="lg" variant="outline">
+                Sign In
+              </Button>
+            </Link>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section className="border-t bg-muted/50">
+          <div className="container mx-auto px-4 py-16">
+            <h2 className="text-2xl font-bold text-center mb-12">
+              How It Works
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="text-center space-y-3">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <Key className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold">1. Get Your API Key</h3>
+                <p className="text-sm text-muted-foreground">
+                  Sign up and get an API key instantly. 100 free credits
+                  included to get started.
+                </p>
+              </div>
+              <div className="text-center space-y-3">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <Zap className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold">2. Connect ChatGPT</h3>
+                <p className="text-sm text-muted-foreground">
+                  Admin adds your ChatGPT Plus/Pro subscription cookies. The
+                  system handles TLS, Sentinel, and session management.
+                </p>
+              </div>
+              <div className="text-center space-y-3">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <Globe className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold">3. Use the API</h3>
+                <p className="text-sm text-muted-foreground">
+                  Point any OpenAI-compatible client to your CALA endpoint.
+                  Works with Python, Node.js, curl, and more.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Code Example */}
+        <section className="container mx-auto px-4 py-16">
+          <h2 className="text-2xl font-bold text-center mb-8">
+            OpenAI-Compatible
+          </h2>
+          <div className="mx-auto max-w-2xl rounded-lg border bg-muted p-6">
+            <pre className="text-sm overflow-x-auto">
+              <code>{`import openai
+
+client = openai.OpenAI(
+    api_key="cala_YOUR_API_KEY",
+    base_url="https://your-cala-instance.com/v1"
+)
+
+response = client.chat.completions.create(
+    model="gpt-4o",
+    messages=[{"role": "user", "content": "Hello!"}]
+)
+
+print(response.choices[0].message.content)`}</code>
+            </pre>
+          </div>
+        </section>
+
+        {/* Security */}
+        <section className="border-t bg-muted/50">
+          <div className="container mx-auto px-4 py-16">
+            <h2 className="text-2xl font-bold text-center mb-12">
+              Built for Production
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="text-center space-y-3">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <Lock className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold">Secure</h3>
+                <p className="text-sm text-muted-foreground">
+                  API keys are bcrypt-hashed. Cookies are AES-256-GCM
+                  encrypted at rest. TLS everywhere.
+                </p>
+              </div>
+              <div className="text-center space-y-3">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <BarChart className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold">Trackable</h3>
+                <p className="text-sm text-muted-foreground">
+                  Full usage analytics per user, model, and endpoint. Track
+                  costs and set credit limits.
+                </p>
+              </div>
+              <div className="text-center space-y-3">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <Shield className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="font-semibold">Multi-Tenant</h3>
+                <p className="text-sm text-muted-foreground">
+                  Role-based access control. Admin and member roles with
+                  per-organization credit management.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
+
+      {/* Footer */}
+      <footer className="border-t">
+        <div className="container mx-auto px-4 py-8 text-center text-sm text-muted-foreground">
+          CALA — ChatGPT API-Like Access
+        </div>
+      </footer>
     </div>
   );
 }
